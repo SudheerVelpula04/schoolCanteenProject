@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155e4b">
+  <title>St Joseph's High School Canteen</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="top-strip">A happy break starts here • Fresh snacks & school essentials</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="St Joseph's Canteen home">
+      <span class="brand-mark">SJ</span>
+      <span><strong>St Joseph's</strong><small>HIGH SCHOOL CANTEEN</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#shop">Shop</a><a href="#why-us">Why us?</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn orders-btn" id="ordersButton" title="View saved orders">▤ <span>Orders</span></button>
+      <button class="cart-button" id="cartButton">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR SCHOOL. YOUR CANTEEN.</span>
+        <h1>Little treats.<br><em>Big smiles.</em></h1>
+        <p>Pick your favourite snacks, drinks and stationery. Add them to your cart and place a simple canteen order.</p>
+        <a class="primary-link" href="#shop">Explore products <span>→</span></a>
+        <div class="hero-note"><span>✓</span> Easy ordering <span>✓</span> Student-friendly prices</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1100&q=85" alt="Fresh snacks and food on a table">
+        <div class="floating-card"><span>🥪</span><div><strong>Break time!</strong><small>Your favourites are waiting</small></div></div>
+      </div>
+    </section>
+
+    <section class="trust-row" id="why-us">
+      <div><span>🥗</span><strong>Fresh choices</strong><small>Snacks for your break</small></div>
+      <div><span>✏️</span><strong>School essentials</strong><small>Ready for every class</small></div>
+      <div><span>💚</span><strong>Simple ordering</strong><small>Pick up at the canteen</small></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE CANTEEN STORE</span><h2>What would you like today?</h2><p>Browse, choose and add your favourites.</p></div>
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search snacks, pens, books..."></label>
+      </div>
+      <div class="category-tabs" id="categoryTabs">
+        <button class="active" data-category="All">All items</button>
+        <button data-category="Snacks">🥪 Snacks</button>
+        <button data-category="Drinks">🥤 Drinks</button>
+        <button data-category="Stationery">✏️ Stationery</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No products found. Try another search.</p>
+    </section>
+
+    <section class="bottom-banner">
+      <div><span class="eyebrow">READY FOR YOUR NEXT BREAK?</span><h2>Your break-time favourites are just a few clicks away.</h2></div>
+      <a href="#shop">Shop now ↑</a>
+    </section>
+  </main>
+
+  <footer><div class="brand footer-brand"><span class="brand-mark">SJ</span><span><strong>St Joseph's</strong><small>HIGH SCHOOL CANTEEN</small></span></div><p>Made for our school community 💚</p><small>Demo ordering website • No online payment</small></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="side-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="panel-head"><div><span class="eyebrow">YOUR BASKET</span><h2>Shopping cart</h2></div><button class="close-btn" data-close>✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button class="checkout-btn" id="checkoutButton">Continue to order →</button>
+      <small>Payment is made at the school canteen.</small>
+    </div>
+  </aside>
+
+  <section class="modal" id="checkoutModal" aria-modal="true" role="dialog" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="panel-head"><div><span class="eyebrow">ONE LAST STEP</span><h2 id="checkoutTitle">Student details</h2></div><button class="close-btn" data-close>✕</button></div>
+      <form id="checkoutForm">
+        <label>Student name<input name="student" required maxlength="45" placeholder="Enter student name"></label>
+        <div class="form-row">
+          <label>Class<input name="className" required maxlength="12" placeholder="e.g. VI"></label>
+          <label>Section<input name="section" required maxlength="5" placeholder="e.g. A"></label>
+        </div>
+        <label>Pickup time
+          <select name="pickup" required><option value="Next break">Next break</option><option value="Lunch break">Lunch break</option><option value="After school">After school</option></select>
+        </label>
+        <div class="checkout-summary"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div>
+        <button class="checkout-btn" type="submit">Place order</button>
+        <p class="fine-print">This demo saves the order in this browser only. No payment is collected online.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="modal" id="successModal" aria-modal="true" role="dialog">
+    <div class="modal-card success-card"><div class="success-icon">✓</div><span class="eyebrow">ORDER SAVED</span><h2>Order placed!</h2><p id="successMessage">Your order has been saved on this device.</p><button class="checkout-btn" id="doneButton">Continue shopping</button></div>
+  </section>
+
+  <section class="modal" id="ordersModal" aria-modal="true" role="dialog">
+    <div class="modal-card orders-card"><div class="panel-head"><div><span class="eyebrow">THIS DEVICE ONLY</span><h2>Saved orders</h2></div><button class="close-btn" data-close>✕</button></div><div id="ordersList" class="orders-list"></div><button class="clear-orders" id="clearOrders">Clear saved orders</button></div>
+  </section>
+</body>
+</html>
